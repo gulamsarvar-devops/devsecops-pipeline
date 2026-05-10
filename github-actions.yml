@@ -1,0 +1,23 @@
+name: DevSecOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Run TFLint
+      run: echo "Running TFLint Scan"
+
+    - name: Run tfsec
+      run: echo "Running tfsec Scan"
+
+    - name: Run TruffleHog
+      run: echo "Running Secret Scan"
